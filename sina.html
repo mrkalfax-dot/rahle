@@ -1,9 +1,0 @@
-<!DOCTYPE html><meta charset="utf-8"><meta name="robots" content="noindex"><title>Ses sınaması</title><h1 id="h">Sınanıyor</h1><pre id="o" style="white-space:pre-wrap;font-size:12px"></pre>
-<script>
-const B='https://cdn.islamic.network/quran/audio/64/ar.husary/',o=document.getElementById('o'),h=document.getElementById('h');
-(async()=>{const K=await(await fetch('kuran.json')).json();let n=0;const L=[];for(const s of K){const t=s.a.length;for(const a of new Set([1,Math.ceil(t/2),t]))if(s.n>44&&s.n<76)L.push([s.n,a,n+a,s.a[a-1][0].replace(/[^\u0621-\u064a\u0671-\u06d3]/g,'').length]);n+=t}
-const R=[];let i=0,cors=0,hata=[];await Promise.all([...Array(2)].map(async()=>{while(i<L.length){const[s,a,g,w]=L[i++];try{let d;for(let t=0;;t++)try{d=await new Promise((ok,no)=>{const e=new Audio;e.preload='metadata';e.onloadedmetadata=()=>{const d=e.duration;e.src='';ok(d)};e.onerror=()=>no('açılmadı');setTimeout(()=>no('süre'),20000);e.src=B+g+'.mp3'});break}catch(x){if(t>4)throw x;await new Promise(q=>setTimeout(q,3000*(t+1)))}R.push([s,a,w,d])}catch(e){hata.push(s+':'+a+' '+e)}h.textContent='Sınanan '+(R.length+hata.length)+' / '+L.length}}));
-let sx=0,sy=0,xy=0,xx=0,yy=0;for(const[, ,w,d]of R){sx+=w;sy+=d;xy+=w*d;xx+=w*w;yy+=d*d}const N=R.length,k=(N*xy-sx*sy)/Math.sqrt((N*xx-sx*sx)*(N*yy-sy*sy)),or=sy/sx;
-h.textContent='BİTTİ. '+N+' ses çözüldü, hata '+hata.length+', sure '+new Set(R.map(r=>r[0])).size+', harf ve süre uyumu '+k.toFixed(3)+', harf başına '+or.toFixed(3)+' sn, ayet sayısı '+n;
-o.textContent='hata: '+hata.join(', ')+'\n\nhızı en çok sapanlar:\n'+R.map(r=>[...r,r[3]/(r[2]*or+1)]).sort((x,y)=>Math.abs(Math.log(y[4]))-Math.abs(Math.log(x[4]))).slice(0,30).map(r=>r[0]+':'+r[1]+' harf '+r[2]+' süre '+r[3].toFixed(1)+' oran '+r[4].toFixed(2)).join('\n')})().catch(e=>{h.textContent='HATA '+e});
-</script>
