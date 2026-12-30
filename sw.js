@@ -1,6 +1,6 @@
 /* Rahle, internetsiz çalışma. Bu sitede başka uygulamalar da var: yalnız adı "rahle-uyg-" ile başlayan önbelleklere dokunulur.
    Dosyaların hepsi birlikte iner; biri bile inmezse eski sürüm çalışmaya devam eder. */
-const SURUM = 'rahle-uyg-5c3a3e10e4', DOSYA = ["index.html", "manifest.webmanifest", "icon.svg", "icon-180.png", "icon-192.png", "app.js", "usul.js", "stil.css", "kuran.json", "benzer.json", "eski.json", "figtree-latin-ext-wght-normal.woff2", "figtree-latin-wght-normal.woff2", "scheherazade-new-arabic-500-normal.woff2"];
+const SURUM = 'rahle-uyg-0603cfca70', DOSYA = ["index.html", "manifest.webmanifest", "icon.svg", "icon-180.png", "icon-192.png", "app.js", "usul.js", "stil.css", "kuran.json", "benzer.json", "eski.json", "figtree-latin-ext-wght-normal.woff2", "figtree-latin-wght-normal.woff2", "scheherazade-new-arabic-500-normal.woff2"];
 self.addEventListener('install', e => e.waitUntil((async () => { const c = await caches.open(SURUM); try { await Promise.all(DOSYA.map(async u => { const r = await fetch(new Request(u, { cache: 'reload' })); if (!r.ok || r.redirected) throw Error(u); await c.put(new URL(u, self.location).href, r) })) } catch (h) { await caches.delete(SURUM); throw h } if (!self.registration.active) await self.skipWaiting() })()));
 self.addEventListener('activate', e => e.waitUntil((async () => { for (const k of await caches.keys()) if (k.startsWith('rahle-uyg-') && k !== SURUM) await caches.delete(k); await self.clients.claim() })()));
 // aynı adresteki başka bir uygulama önbelleği silerse eksikler yeniden iner

@@ -205,7 +205,7 @@ async function calBasla(s, a, b) {
   const zt = () => { if (WEB) return [0, au.duration || 1e9]; const [ilk, t] = Z[s][c.bl]; return [t[c.a - ilk], t[c.a - ilk + 1]] };
   const oynat = async () => {
     c.sira = false; const i = bolumOf(s, c.a);
-    if (i !== c.bl) { c.yuk = true; const u = await sesAl(s, i); if (cal !== c) return; au.pause(); await new Promise((ok, no) => { au.onloadedmetadata = ok; au.onerror = no; au.src = u; au.load() }); if (cal !== c) return; c.bl = i; if (Z[s][i + 1] && Z[s][i + 1][0] <= b) WEB ? sesOnden(s, i + 2) : sesAl(s, i + 1).catch(() => { }); au.onerror = () => hata() }
+    if (i !== c.bl) { c.yuk = true; const u = await sesAl(s, i); if (cal !== c) return; au.pause(); for (let d = 0; ; d++) try { await new Promise((ok, no) => { au.onloadedmetadata = ok; au.onerror = no; au.src = u; au.load() }); break } catch (e) { if (!WEB || d > 1 || navigator.onLine === false || cal !== c) throw e; await new Promise(q => setTimeout(q, 900 * (d + 1))); if (cal !== c) return } if (cal !== c) return; c.bl = i; if (Z[s][i + 1] && Z[s][i + 1][0] <= b) WEB ? sesOnden(s, i + 2) : sesAl(s, i + 1).catch(() => { }); au.onerror = () => hata() }
     c.yuk = false; au.playbackRate = S.ayar.hiz; const [x] = zt(); if (Math.abs(au.currentTime - x) > .3) au.currentTime = x; calBoya(); await au.play();
   };
   const hata = () => { if (cal !== c) return; calDur(); pencere('Ses açılamadı', `<p>${WEB ? 'Ses için internet gerekiyor. Bağlantını' : 'Bağlantını'} kontrol edip yeniden dene.</p><a class="d iki tek" href="https://quran.com/tr/${s}/${a}-${b}" target="_blank" rel="noopener">quran.com'da dinle</a>`) };
